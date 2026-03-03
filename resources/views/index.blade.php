@@ -15,7 +15,7 @@
 @endif --}}
 
 @forelse ($tasks as $task)
-    <li>{{ $task -> title }}</li>
+    <div><a href='{{ route('task.show', ['id' => $task -> id]) }}'>{{ $task -> title }}</a></div>
 @empty
     <div>There are NO tasks available</div>
 @endforelse

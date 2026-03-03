@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\http\Response;
 use Illuminate\Support\Facades\Route;
 
 //Student
@@ -77,11 +78,25 @@ $tasks = [
     )
 ];
 
-Route::get('/', function () use ($tasks) {
+Route::get('/', function () {
+    return redirect() -> route('task.all');
+});
+
+Route::get('/tasks', function () use ($tasks) {
     return view('index', [
         'tasks' => $tasks
     ]);
-});
+}) -> name('task.all');
+
+Route::get('/tasks/{id}', function ($id) use ($tasks){
+    $task = collect($tasks) -> firstWhere('id', $id);
+
+    if(!$task){
+        abort(Response::HTTP_NOT_FOUND);
+    }
+
+    return view('show', ['task'=> $task]);
+}) -> name('task.show');
 
 Route::get('/hello', function () {
     return 'Hello, world!';
